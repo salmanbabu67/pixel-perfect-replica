@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Award, Baby, BriefcaseBusiness, Cake, Flower2, GraduationCap, Heart, HeartHandshake, MapPin, MessageCircle, Mic2, Phone, Presentation, Sparkles, Stethoscope, Users, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Gallery } from "@/components/site/Gallery";
@@ -89,6 +89,22 @@ const facilities = [
 ];
 
 const cta = "h-12 rounded-none px-6 text-base font-semibold";
+
+const occasionIcons: Record<string, LucideIcon> = {
+  Birthday: Cake,
+  Marriage: Heart,
+  "Wedding reception": HeartHandshake,
+  "Naming ceremony": Baby,
+  "Baby shower": Baby,
+  "Puberty ceremony": Flower2,
+  "Get-together": Users,
+  Reunion: Users,
+  "Retirement party": Award,
+  "Corporate event": BriefcaseBusiness,
+  "Day conference": Presentation,
+  "Doctors' conference": Stethoscope,
+  "College annual function": GraduationCap,
+};
 
 function Wordmark({ className = "" }: { className?: string }) {
   return (
@@ -242,19 +258,28 @@ function Index() {
           <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
             <p className="eyebrow text-brass">Your occasion</p>
             <h2 className="mt-4 max-w-2xl text-4xl leading-tight sm:text-6xl">For life's celebrations.<br /><em className="text-brass">And your next big idea.</em></h2>
-            <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
               {[
-                { title: "Celebrations", items: celebrations },
-                { title: "Corporate and institutional", items: corporate },
+                { title: "Celebrations", items: celebrations, icon: Sparkles },
+                { title: "Corporate and institutional", items: corporate, icon: BriefcaseBusiness },
               ].map((g) => (
-                <div key={g.title}>
-                    <h3 className="text-2xl italic text-brass">{g.title}</h3>
-                    <ul className="mt-6 flex flex-wrap gap-3">
-                    {g.items.map((it) => (
-                      <li key={it} className="border border-brass/25 bg-ink/25 px-4 py-3 text-sm text-ivory/85">
-                        {it}
-                      </li>
-                    ))}
+                <div key={g.title} className="border border-brass/30 bg-ink/50 p-5 sm:p-8">
+                    <div className="flex items-center gap-4 border-b border-brass/25 pb-6">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-brass/40 text-brass">
+                        <g.icon className="size-6" strokeWidth={1.4} aria-hidden="true" />
+                      </span>
+                      <h3 className="min-w-0 text-2xl italic text-brass">{g.title}</h3>
+                    </div>
+                    <ul className="mt-3 grid sm:grid-cols-2 sm:gap-x-6">
+                    {g.items.map((it) => {
+                      const OccasionIcon = occasionIcons[it] ?? Mic2;
+                      return (
+                        <li key={it} className="flex items-center gap-3 border-b border-brass/15 py-4 text-sm leading-relaxed text-ivory/85">
+                          <OccasionIcon className="size-5 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
+                          <span className="min-w-0">{it}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
