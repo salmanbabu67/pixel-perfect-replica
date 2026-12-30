@@ -1,4 +1,4 @@
 # Current tasks
 
-- [x] Apply the chosen luxury hotel direction using the existing venue photos and brand colours.
-- [x] Check the redesign on desktop and the user's narrow phone size, including existing enquiry controls.
+- [x] Update only the header and hero to the requested typography, copy and screen-specific buttons.
+- [x] Check mobile menu navigation, title clearance and sticky-bar clearance on desktop and phones.

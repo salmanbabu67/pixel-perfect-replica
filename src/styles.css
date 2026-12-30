@@ -33,6 +33,7 @@
 
 @theme inline {
   --font-display: "Bodoni Moda", "Didot", "Bodoni MT", serif;
+  --font-hero: "Playfair Display", Georgia, serif;
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --color-ivory: var(--ivory);
   --color-ink: var(--ink);
@@ -135,7 +136,8 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 104px;
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   }
 
   h1,
@@ -167,13 +169,52 @@
   object-position: center 42%;
 }
 .hero-shade {
-  background: linear-gradient(90deg, color-mix(in oklch, var(--ink) 92%, transparent), color-mix(in oklch, var(--ink) 55%, transparent) 48%, color-mix(in oklch, var(--ink) 12%, transparent)), linear-gradient(0deg, color-mix(in oklch, var(--ink) 75%, transparent), transparent 60%);
+  background: linear-gradient(90deg, color-mix(in oklch, var(--ink) 96%, transparent), color-mix(in oklch, var(--ink) 82%, transparent) 42%, color-mix(in oklch, var(--ink) 18%, transparent) 85%), linear-gradient(0deg, color-mix(in oklch, var(--ink) 65%, transparent), transparent 65%);
 }
 .hero-heading {
-  font-size: clamp(3rem, 5.8vw, 5.8rem);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  font-family: var(--font-hero);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   text-wrap: balance;
+}
+.mobile-menu {
+  animation: none;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  transform: none;
+  translate: none;
+  display: block;
+  overflow-y: auto;
+  border-radius: 0;
+  padding: max(32px, env(safe-area-inset-top, 0px)) 28px max(32px, env(safe-area-inset-bottom, 0px));
+}
+.mobile-menu > button {
+  top: 22px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-menu > button svg { width: 28px; height: 28px; }
+.mobile-contact-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--ink);
+}
+@media (max-width: 1023px) {
+  .luxury-site { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .hero-heading { font-size: clamp(2rem, 6vw, 2.5rem); }
+  .luxury-hero > div.relative { min-height: max(540px, calc(100svh - 160px)); padding-top: 10rem; padding-bottom: 3.5rem; }
+  .hero-shade {
+    background: linear-gradient(0deg, color-mix(in oklch, var(--ink) 98%, transparent), color-mix(in oklch, var(--ink) 88%, transparent) 40%, color-mix(in oklch, var(--ink) 40%, transparent) 70%, color-mix(in oklch, var(--ink) 12%, transparent));
+  }
 }
 .venue-glance > div > div + div {
   border-left: 1px solid color-mix(in oklch, var(--brass) 25%, transparent);
@@ -237,13 +278,7 @@
   }
 }
 @media (max-width: 639px) {
-  .luxury-hero > div.relative { min-height: 650px; }
   .hero-photo { object-position: 62% top; }
-  .hero-shade {
-    background: linear-gradient(0deg, var(--ink), color-mix(in oklch, var(--ink) 70%, transparent) 52%, color-mix(in oklch, var(--ink) 10%, transparent));
-  }
-  .hero-heading { font-size: clamp(2.6rem, 11.4vw, 4.2rem); }
-  .luxury-hero > div.relative { padding-top: 12rem; }
   .layout-photo { box-shadow: 7px 7px 0 -1px var(--ink), 7px 7px 0 0 var(--brass-deep); }
 }
 @media (prefers-reduced-motion: reduce) {

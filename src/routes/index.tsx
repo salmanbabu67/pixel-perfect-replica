@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Award, Baby, BriefcaseBusiness, Cake, Candy, CarFront, ClipboardPen, Flower2, GraduationCap, Heart, HeartHandshake, Lectern, MapPin, MessageCircle, Mic2, Phone, Presentation, Projector, Sparkles, Theater, Stethoscope, Users, Wifi, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Award, Baby, BriefcaseBusiness, Cake, Candy, CarFront, ClipboardPen, Flower2, GraduationCap, Heart, HeartHandshake, Lectern, MapPin, Menu, MessageCircle, Mic2, Phone, Presentation, Projector, Sparkles, Theater, Stethoscope, Users, Wifi, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Gallery } from "@/components/site/Gallery";
 import { Packages } from "@/components/site/Packages";
@@ -139,6 +140,15 @@ function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
 
 function Index() {
   const [pkg, setPkg] = useState(NO_PACKAGE);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuTarget = useRef<string | null>(null);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
 
   const enquireAbout = (label: string) => {
     setPkg(label);
@@ -146,30 +156,66 @@ function Index() {
   };
 
   return (
-    <div id="top" className="luxury-site pb-16 md:pb-0">
-      <header className="sticky top-0 z-40 border-b border-brass/30 bg-ink/95 text-ivory backdrop-blur-md">
+    <div id="top" className="luxury-site">
+      <header className="site-header sticky top-0 z-40 border-b border-brass/30 bg-ink/95 text-ivory backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 lg:flex lg:justify-between lg:px-10 lg:py-5">
           <Wordmark className="min-w-0" />
-          <nav aria-label="Sections" className="hidden items-center gap-7 text-sm font-medium lg:flex">
+          <nav aria-label="Sections" className="hidden items-center gap-5 text-base font-medium lg:flex">
             {nav.map((n) => (
-              <a key={n.href} href={n.href} className="text-ivory/70 transition-colors hover:text-brass">
+              <a key={n.href} href={n.href} className="text-ivory transition-colors hover:text-brass">
                 {n.label}
               </a>
             ))}
           </nav>
-          <Button asChild className="h-10 shrink-0 rounded-none px-4 font-semibold">
+          <Button asChild className="hidden h-10 shrink-0 rounded-none px-4 font-semibold lg:inline-flex">
             <a href={WHATSAPP_HELLO} target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp">
               <MessageCircle className="size-4" />
               <span className="sm:hidden">Enquire</span>
               <span className="hidden sm:inline">Enquire on WhatsApp</span>
             </a>
           </Button>
+          <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
+            <DialogTrigger asChild>
+              <Button variant="ghost" size="icon" className="size-11 shrink-0 text-ivory hover:bg-ivory/10 hover:text-ivory lg:hidden" aria-label="Open menu">
+                <Menu className="size-7" aria-hidden="true" />
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="mobile-menu border-none bg-ink text-ivory" aria-describedby={undefined}
+              onCloseAutoFocus={(event) => {
+                const href = menuTarget.current;
+                if (!href) return;
+                event.preventDefault();
+                menuTarget.current = null;
+                requestAnimationFrame(() => {
+                  const section = document.getElementById(href.slice(1));
+                  const heading = section?.querySelector("h2");
+                  if (heading instanceof HTMLElement) {
+                    heading.tabIndex = -1;
+                    heading.focus({ preventScroll: true });
+                  }
+                  (heading ?? section)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+                });
+              }}>
+              <DialogTitle className="sr-only">Navigation menu</DialogTitle>
+              <div className="font-display text-3xl text-brass">Luxe Line</div>
+              <nav aria-label="Mobile sections" className="mt-8 flex flex-col gap-5">
+                {[...nav, { href: "#enquire", label: "Enquiry form" }].map((n) => (
+                  <a key={n.href} href={n.href} className="font-display text-3xl leading-tight text-ivory hover:text-brass"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      menuTarget.current = n.href;
+                      setMenuOpen(false);
+                    }}>{n.label}</a>
+                ))}
+              </nav>
+            </DialogContent>
+          </Dialog>
         </div>
       </header>
 
       <main>
         {/* Hero */}
-        <section className="luxury-hero relative isolate overflow-hidden bg-ink text-ivory">
+        <section aria-label="Welcome to Luxe Line" className="luxury-hero relative isolate overflow-hidden bg-ink text-ivory">
           <div className="absolute inset-0">
             <img
               src={photos.theatre.src}
@@ -183,14 +229,13 @@ function Index() {
             <div className="hero-shade absolute inset-0" />
           </div>
           <div className="relative mx-auto flex max-w-7xl flex-col justify-end px-6 pb-12 pt-32 lg:px-16 lg:pb-20 lg:pt-40">
-            <p className="eyebrow flex items-center gap-3 text-brass"><span className="h-px w-8 bg-brass" />At Ginger Coimbatore</p>
-            <h1 className="hero-heading mt-6 max-w-3xl">
-              A distinguished<br />setting for your<br /><em className="text-brass">special moments.</em>
+            <h1 className="hero-heading max-w-3xl text-ivory">
+              Celebrate. Meet. Gather.
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-ivory/80 lg:text-lg">
-              Celebrations, conferences and meaningful gatherings.<br className="hidden sm:block" /> Welcome to Luxe Line, Coimbatore.
+            <p className="mt-8 max-w-lg text-base leading-relaxed text-ivory lg:mt-10 lg:text-lg">
+              A pillarless banquet hall for up to 120 guests in Coimbatore.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <div className="mt-10 hidden gap-4 lg:mt-12 lg:flex">
               <Button asChild className={cta}>
                 <a href={WHATSAPP_HELLO} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="size-5" />
@@ -208,8 +253,10 @@ function Index() {
                 </a>
               </Button>
             </div>
+            <Button asChild variant="outline" className={`${cta} mt-10 w-fit border-ivory bg-transparent text-ivory hover:bg-ivory hover:text-ink lg:hidden`}>
+              <a href="#packages">View packages</a>
+            </Button>
           </div>
-          <a href="#layouts" className="absolute bottom-20 right-10 hidden items-center gap-4 text-xs uppercase tracking-[0.2em] text-ivory/70 lg:flex">Discover the space <span className="h-px w-12 bg-brass" /></a>
         </section>
 
         <section aria-label="Venue at a glance" className="venue-glance border-y border-brass/30 bg-ink text-ivory">
@@ -405,7 +452,7 @@ function Index() {
       </footer>
 
       {/* Sticky mobile bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-ivory/15 md:hidden" data-testid="mobile-bar">
+      <div className="mobile-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-ivory/15 lg:hidden" data-testid="mobile-bar">
         <a href={PHONE_MOBILE.href} className="flex h-14 items-center justify-center gap-2 bg-ink font-semibold text-ivory">
           <Phone className="size-5" />
           Call
