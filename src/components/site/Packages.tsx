@@ -70,7 +70,7 @@ export function Packages({ onEnquire }: { onEnquire: (label: string) => void }) 
           return (
             <li
               key={label}
-              className="flex flex-col border border-border bg-card p-6 sm:p-8"
+              className="package-luxury flex flex-col border border-border bg-card p-6 sm:p-8"
               data-testid="package-card"
             >
               <p className="eyebrow text-brass-deep">

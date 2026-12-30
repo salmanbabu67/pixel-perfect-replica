@@ -22,7 +22,7 @@ export function Gallery() {
       <h2 className="mt-3 text-4xl leading-[1.05] sm:text-5xl">See the space</h2>
       <div className="brass-rule mt-6 w-40" />
 
-      <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <ul className="luxury-gallery mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
         {items.map((it, i) => (
           <li key={it.caption}>
             <button

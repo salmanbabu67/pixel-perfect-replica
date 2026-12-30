@@ -7,7 +7,7 @@ export function Seating() {
   const current = layouts[active] ?? layouts[0];
 
   return (
-    <section id="layouts" className="bg-ink text-ivory">
+    <section id="layouts" className="luxury-layouts bg-ink text-ivory">
       <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
         <p className="eyebrow text-brass">Seating layouts</p>
         <h2 className="mt-3 max-w-xl text-4xl leading-[1.05] sm:text-5xl">
@@ -69,7 +69,7 @@ export function Seating() {
             role="tabpanel"
             id="layout-panel"
             aria-labelledby={`layout-tab-${current.id}`}
-            className="relative aspect-[8/9] overflow-hidden lg:order-1"
+            className="layout-photo relative aspect-[8/9] overflow-hidden lg:order-1"
           >
             {layouts.map((l, i) => (
               <img

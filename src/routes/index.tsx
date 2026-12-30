@@ -120,13 +120,13 @@ function Index() {
   };
 
   return (
-    <div id="top" className="pb-16 md:pb-0">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 lg:flex lg:justify-between lg:px-8">
+    <div id="top" className="luxury-site pb-16 md:pb-0">
+      <header className="sticky top-0 z-40 border-b border-brass/30 bg-ink/95 text-ivory backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 lg:flex lg:justify-between lg:px-10 lg:py-5">
           <Wordmark className="min-w-0" />
           <nav aria-label="Sections" className="hidden items-center gap-7 text-sm font-medium lg:flex">
             {nav.map((n) => (
-              <a key={n.href} href={n.href} className="text-muted-foreground transition-colors hover:text-foreground">
+              <a key={n.href} href={n.href} className="text-ivory/70 transition-colors hover:text-brass">
                 {n.label}
               </a>
             ))}
@@ -143,8 +143,8 @@ function Index() {
 
       <main>
         {/* Hero */}
-        <section className="relative lg:grid lg:min-h-[min(calc(100svh-4.25rem),46rem)] lg:grid-cols-2">
-          <div className="absolute inset-0 lg:relative lg:inset-auto lg:order-2">
+        <section className="luxury-hero relative isolate overflow-hidden bg-ink text-ivory">
+          <div className="absolute inset-0">
             <img
               src={photos.theatre.src}
               alt={photos.theatre.alt}
@@ -152,19 +152,19 @@ function Index() {
               height={IMG_H}
               fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="hero-photo absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-ink from-20% via-ink/80 via-55% to-ink/10 lg:hidden" />
+            <div className="hero-shade absolute inset-0" />
           </div>
-          <div className="relative flex min-h-[calc(100svh-8.5rem)] flex-col justify-end px-5 pb-10 pt-48 text-ivory lg:min-h-0 lg:justify-center lg:px-12 lg:py-20 lg:text-foreground xl:px-20">
-            <p className="eyebrow text-brass lg:text-brass-deep">Banquet hall · Meeting room</p>
-            <h1 className="mt-4 text-[2.7rem] leading-[1.02] sm:text-6xl xl:text-7xl">
-              Celebrations and conferences in <em className="text-brass lg:text-brass-deep">Coimbatore</em>
+          <div className="relative mx-auto flex max-w-7xl flex-col justify-end px-6 pb-12 pt-32 lg:px-16 lg:pb-20 lg:pt-40">
+            <p className="eyebrow flex items-center gap-3 text-brass"><span className="h-px w-8 bg-brass" />At Ginger Coimbatore</p>
+            <h1 className="hero-heading mt-6 max-w-3xl">
+              A distinguished<br />setting for your<br /><em className="text-brass">special moments.</em>
             </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-ivory/85 lg:text-muted-foreground">
-              A 1,100 sq ft pillarless indoor hall for up to 120 guests.
+            <p className="mt-6 max-w-md text-base leading-relaxed text-ivory/80 lg:text-lg">
+              Celebrations, conferences and meaningful gatherings.<br className="hidden sm:block" /> Welcome to Luxe Line, Coimbatore.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Button asChild className={cta}>
                 <a href={WHATSAPP_HELLO} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="size-5" />
@@ -174,7 +174,7 @@ function Index() {
               <Button
                 asChild
                 variant="outline"
-                className={`${cta} border-ivory bg-transparent text-ivory hover:bg-ivory hover:text-ink lg:border-foreground lg:text-foreground lg:hover:bg-foreground lg:hover:text-background`}
+                className={`${cta} border-brass/60 bg-transparent text-ivory hover:bg-ivory hover:text-ink`}
               >
                 <a href={PHONE_MOBILE.href}>
                   <Phone className="size-5" />
@@ -182,6 +182,18 @@ function Index() {
                 </a>
               </Button>
             </div>
+          </div>
+          <a href="#layouts" className="absolute bottom-20 right-10 hidden items-center gap-4 text-xs uppercase tracking-[0.2em] text-ivory/70 lg:flex">Discover the space <span className="h-px w-12 bg-brass" /></a>
+        </section>
+
+        <section aria-label="Venue at a glance" className="venue-glance border-y border-brass/30 bg-ink text-ivory">
+          <div className="mx-auto grid max-w-6xl grid-cols-3 px-5 py-7 lg:py-9">
+            {[{ value: "1,100", label: "Sq ft · Pillarless hall" }, { value: "120", label: "Guests · Theatre style" }, { value: "15", label: "Seats · Meeting room" }].map((fact) => (
+              <div key={fact.value} className="px-2 text-center sm:px-6">
+                <p className="font-display text-3xl text-brass sm:text-5xl">{fact.value}</p>
+                <p className="mt-2 text-[0.6rem] uppercase leading-relaxed tracking-[0.12em] text-ivory/65 sm:text-xs">{fact.label}</p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -197,7 +209,7 @@ function Index() {
               height={IMG_H}
               loading="lazy"
               decoding="async"
-              className="aspect-[8/9] w-full object-cover"
+              className="meeting-photo aspect-[8/9] w-full object-cover"
             />
             <div>
               <SectionHead eyebrow="Meeting room" title="A boardroom for fifteen" />
@@ -224,19 +236,22 @@ function Index() {
         </section>
 
         {/* Events */}
-        <section id="events" className="border-y border-border bg-card">
+        <section id="events" className="events-section relative isolate overflow-hidden bg-ink text-ivory">
+          <img src={photos.cluster.src} alt="" width={IMG_W} height={IMG_H} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <div className="absolute inset-0 -z-10 bg-ink/90" />
           <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
-            <SectionHead eyebrow="Events" title="What we host" />
+            <p className="eyebrow text-brass">Your occasion</p>
+            <h2 className="mt-4 max-w-2xl text-4xl leading-tight sm:text-6xl">For life's celebrations.<br /><em className="text-brass">And your next big idea.</em></h2>
             <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
               {[
                 { title: "Celebrations", items: celebrations },
                 { title: "Corporate and institutional", items: corporate },
               ].map((g) => (
                 <div key={g.title}>
-                  <h3 className="text-2xl italic text-brass-deep">{g.title}</h3>
-                  <ul className="mt-4">
+                    <h3 className="text-2xl italic text-brass">{g.title}</h3>
+                    <ul className="mt-6 flex flex-wrap gap-3">
                     {g.items.map((it) => (
-                      <li key={it} className="border-b border-border py-3 font-display text-2xl sm:text-3xl">
+                      <li key={it} className="border border-brass/25 bg-ink/25 px-4 py-3 text-sm text-ivory/85">
                         {it}
                       </li>
                     ))}
@@ -252,7 +267,7 @@ function Index() {
           <SectionHead eyebrow="Facilities" title="Included with the hall" />
           <ul className="mt-10 grid grid-cols-2 gap-x-6 lg:grid-cols-4">
             {facilities.map((f, i) => (
-              <li key={f} className="border-t border-border py-5">
+              <li key={f} className="border-t border-brass/40 py-6">
                 <span className="font-display text-sm text-brass-deep">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-1 text-base font-medium leading-snug sm:text-lg">{f}</p>
               </li>
@@ -269,7 +284,7 @@ function Index() {
         </div>
 
         {/* Enquiry */}
-        <section id="enquire" className="bg-ink text-ivory">
+        <section id="enquire" className="enquiry-section bg-ink text-ivory">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:px-8 lg:py-28">
             <div>
               <p className="eyebrow text-brass">Enquire</p>
@@ -283,7 +298,7 @@ function Index() {
                 Or call {PHONE_MOBILE.label}
               </a>
             </div>
-            <div className="bg-background p-5 text-foreground sm:p-8">
+            <div className="enquiry-panel bg-background p-5 text-foreground sm:p-8">
               <EnquiryForm pkg={pkg} onPkgChange={setPkg} />
             </div>
           </div>

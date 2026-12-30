@@ -158,3 +158,92 @@
   height: 1px;
   background: linear-gradient(90deg, var(--brass), transparent);
 }
+
+/* A photographic, black-and-brass hotel direction; all colours use brand tokens. */
+.luxury-hero > div.relative {
+  min-height: min(850px, calc(100svh - 78px));
+}
+.hero-photo {
+  object-position: center 42%;
+}
+.hero-shade {
+  background: linear-gradient(90deg, color-mix(in oklch, var(--ink) 92%, transparent), color-mix(in oklch, var(--ink) 55%, transparent) 48%, color-mix(in oklch, var(--ink) 12%, transparent)), linear-gradient(0deg, color-mix(in oklch, var(--ink) 75%, transparent), transparent 60%);
+}
+.hero-heading {
+  font-size: clamp(3rem, 5.8vw, 5.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.venue-glance > div > div + div {
+  border-left: 1px solid color-mix(in oklch, var(--brass) 25%, transparent);
+}
+.luxury-layouts {
+  background: linear-gradient(150deg, var(--ink), color-mix(in oklch, var(--ink) 94%, var(--brass)));
+}
+.layout-photo {
+  border: 1px solid color-mix(in oklch, var(--brass) 40%, transparent);
+  box-shadow: 16px 16px 0 -1px var(--ink), 16px 16px 0 0 color-mix(in oklch, var(--brass) 30%, transparent);
+}
+.meeting-photo {
+  padding: 10px;
+  border: 1px solid var(--brass);
+  box-shadow: 15px 15px 0 var(--muted);
+}
+.package-luxury {
+  position: relative;
+  border-top: 3px solid var(--brass);
+  background: linear-gradient(145deg, var(--card), var(--background));
+  transition: transform 250ms, box-shadow 250ms;
+}
+.package-luxury:nth-child(3) {
+  background: var(--ink);
+  color: var(--ivory);
+}
+.package-luxury:nth-child(3) .text-muted-foreground {
+  color: color-mix(in oklch, var(--ivory) 70%, transparent);
+}
+.package-luxury:nth-child(3) .text-brass-deep {
+  color: var(--brass);
+}
+.package-luxury:nth-child(3) button {
+  border-color: var(--brass);
+  color: var(--ivory);
+}
+.package-luxury:nth-child(3) button:hover {
+  background: var(--ivory);
+  color: var(--ink);
+}
+.enquiry-section {
+  border-top: 1px solid var(--brass);
+  background: radial-gradient(ellipse at top left, color-mix(in oklch, var(--brass) 12%, var(--ink)), var(--ink) 65%);
+}
+.enquiry-panel {
+  outline: 1px solid color-mix(in oklch, var(--brass) 60%, transparent);
+  outline-offset: 8px;
+}
+@media (min-width: 1024px) {
+  .luxury-gallery > li:nth-child(even) { margin-top: 3rem; }
+  .luxury-site h2 { font-size: 3.5rem; }
+  .luxury-layouts > div { padding-top: 6rem; }
+}
+@media (hover: hover) {
+  .package-luxury:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px -20px color-mix(in oklch, var(--ink) 30%, transparent);
+  }
+}
+@media (max-width: 639px) {
+  .luxury-hero > div.relative { min-height: 650px; }
+  .hero-photo { object-position: 62% top; }
+  .hero-shade {
+    background: linear-gradient(0deg, var(--ink), color-mix(in oklch, var(--ink) 70%, transparent) 52%, color-mix(in oklch, var(--ink) 10%, transparent));
+  }
+  .hero-heading { font-size: clamp(2.6rem, 11.4vw, 4.2rem); }
+  .luxury-hero > div.relative { padding-top: 12rem; }
+  .layout-photo { box-shadow: 7px 7px 0 -1px var(--ink), 7px 7px 0 0 var(--brass-deep); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .luxury-site *, .luxury-site *::before, .luxury-site *::after { transition-duration: 0s !important; }
+}
