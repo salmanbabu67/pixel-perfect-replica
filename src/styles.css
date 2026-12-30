@@ -222,6 +222,9 @@
   outline: 1px solid color-mix(in oklch, var(--brass) 60%, transparent);
   outline-offset: 8px;
 }
+.facilities-list {
+  grid-auto-rows: 1fr;
+}
 @media (min-width: 1024px) {
   .luxury-gallery > li:nth-child(even) { margin-top: 3rem; }
   .luxury-site h2 { font-size: 3.5rem; }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Award, Baby, Milk, BriefcaseBusiness, Cake, Candy, CarFront, Flower2, GraduationCap, Heart, HeartHandshake, Lectern, MapPin, MessageCircle, Mic2, NotebookPen, Phone, Presentation, Projector, Sparkles, SquareStack, Stethoscope, Users, Wifi, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Award, Baby, BriefcaseBusiness, Cake, Candy, CarFront, ClipboardPen, Flower2, GraduationCap, Heart, HeartHandshake, Lectern, MapPin, MessageCircle, Mic2, Phone, Presentation, Projector, Sparkles, Theater, Stethoscope, Users, Wifi, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Gallery } from "@/components/site/Gallery";
@@ -93,10 +93,9 @@ const cta = "h-12 rounded-none px-6 text-base font-semibold";
 const facilityIcons: Record<string, LucideIcon> = {
   "Wi-Fi": Wifi,
   "Built-in audio-visual system": Projector,
-  "Portable stage": SquareStack,
+  "Portable stage": Theater,
   Podium: Lectern,
-  "Water bottles": Milk,
-  "Scribbling pad and pencil": NotebookPen,
+  "Scribbling pad and pencil": ClipboardPen,
   "Mint candies": Candy,
   "Valet parking": CarFront,
 };
@@ -299,17 +298,25 @@ function Index() {
         </section>
 
         {/* Facilities */}
-        <section id="facilities" className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
-          <SectionHead eyebrow="Facilities" title="Included with the hall" />
-          <ul className="mt-10 grid grid-cols-2 gap-x-6 lg:grid-cols-4">
+        <section id="facilities" aria-labelledby="facilities-title" className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
+          <p className="eyebrow flex items-center gap-5 text-brass-deep"><span className="h-px w-12 bg-brass" aria-hidden="true" />Facilities</p>
+          <h2 id="facilities-title" className="mt-7 text-4xl leading-[1.1] sm:text-5xl">Already in the room</h2>
+          <ul className="facilities-list mt-10 grid grid-cols-1 gap-x-14 border-t border-brass/50 sm:mt-14 sm:grid-cols-2">
             {facilities.map((f) => {
               const FacilityIcon = facilityIcons[f] ?? Sparkles;
               return (
-                <li key={f} className="border-t border-brass/40 py-6">
-                  <span className="flex size-12 items-center justify-center rounded-full border border-brass/40 text-brass-deep">
-                    <FacilityIcon className="size-6" strokeWidth={1.5} aria-hidden="true" />
+                <li key={f} className="flex min-w-0 items-start gap-5 border-b border-brass/50 py-6 sm:gap-6 sm:py-7">
+                  <span className="mt-1 flex size-7 shrink-0 items-center justify-center text-brass-deep">
+                    {f === "Water bottles" ? (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-7" aria-hidden="true">
+                        <path d="M10 3h4v4l3 5v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-8l3-5V3Z" />
+                        <path d="M10 3V1h4v2M11 13h3v5h-3z" />
+                      </svg>
+                    ) : (
+                      <FacilityIcon className="size-7" strokeWidth={1.5} aria-hidden="true" />
+                    )}
                   </span>
-                  <p className="mt-4 text-base font-medium leading-snug sm:text-lg">{f}</p>
+                  <p className="min-w-0 font-display text-[1.4rem] leading-[1.45] sm:text-[1.65rem] lg:text-[1.85rem]">{f}</p>
                 </li>
               );
             })}
