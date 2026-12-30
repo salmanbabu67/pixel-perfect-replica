@@ -210,11 +210,25 @@
 }
 @media (max-width: 1023px) {
   .luxury-site { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  .hero-heading { font-size: clamp(2rem, 6vw, 2.5rem); }
-  .luxury-hero > div.relative { min-height: max(540px, calc(100svh - 160px)); padding-top: 10rem; padding-bottom: 3.5rem; }
-  .hero-shade {
-    background: linear-gradient(0deg, color-mix(in oklch, var(--ink) 98%, transparent), color-mix(in oklch, var(--ink) 88%, transparent) 40%, color-mix(in oklch, var(--ink) 40%, transparent) 70%, color-mix(in oklch, var(--ink) 12%, transparent));
+  .site-header > div { padding: 12px 20px; }
+  .site-header button[aria-label="Open menu"] {
+    border: 1px solid color-mix(in oklch, var(--brass) 45%, transparent);
+    border-radius: 0;
   }
+  .site-header button[aria-label="Open menu"] svg { width: 24px; height: 24px; }
+  .hero-heading { font-size: 40px; line-height: 1.12; }
+  .hero-word { display: block; }
+  .luxury-hero > div.relative {
+    min-height: max(480px, calc(100svh - 128px - env(safe-area-inset-bottom, 0px)));
+    padding: 96px 24px 32px;
+  }
+  .luxury-hero > div.relative > p { margin-top: 28px; max-width: 32ch; line-height: 1.65; }
+  .luxury-hero > div.relative > a { width: 100%; height: 52px; margin-top: 32px; }
+  .hero-shade {
+    background: linear-gradient(0deg, color-mix(in oklch, var(--ink) 98%, transparent), color-mix(in oklch, var(--ink) 90%, transparent) 38%, color-mix(in oklch, var(--ink) 58%, transparent) 64%, color-mix(in oklch, var(--ink) 10%, transparent));
+  }
+  .mobile-menu nav { gap: 0; margin-top: 32px; }
+  .mobile-menu nav a { padding: 14px 0; border-bottom: 1px solid color-mix(in oklch, var(--brass) 25%, transparent); }
 }
 .venue-glance > div > div + div {
   border-left: 1px solid color-mix(in oklch, var(--brass) 25%, transparent);

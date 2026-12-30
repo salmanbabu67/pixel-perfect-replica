@@ -230,7 +230,7 @@ function Index() {
           </div>
           <div className="relative mx-auto flex max-w-7xl flex-col justify-end px-6 pb-12 pt-32 lg:px-16 lg:pb-20 lg:pt-40">
             <h1 className="hero-heading max-w-3xl text-ivory">
-              Celebrate. Meet. Gather.
+              <span className="hero-word">Celebrate.</span>{" "}<span className="hero-word">Meet.</span>{" "}<span className="hero-word">Gather.</span>
             </h1>
             <p className="mt-8 max-w-lg text-base leading-relaxed text-ivory lg:mt-10 lg:text-lg">
               A pillarless banquet hall for up to 120 guests in Coimbatore.
