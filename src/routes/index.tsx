@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Award, Baby, BriefcaseBusiness, Cake, Flower2, GraduationCap, Heart, HeartHandshake, MapPin, MessageCircle, Mic2, Phone, Presentation, Sparkles, Stethoscope, Users, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Award, Baby, Milk, BriefcaseBusiness, Cake, Candy, CarFront, Flower2, GraduationCap, Heart, HeartHandshake, Lectern, MapPin, MessageCircle, Mic2, NotebookPen, Phone, Presentation, Projector, Sparkles, SquareStack, Stethoscope, Users, Wifi, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Gallery } from "@/components/site/Gallery";
@@ -89,6 +89,17 @@ const facilities = [
 ];
 
 const cta = "h-12 rounded-none px-6 text-base font-semibold";
+
+const facilityIcons: Record<string, LucideIcon> = {
+  "Wi-Fi": Wifi,
+  "Built-in audio-visual system": Projector,
+  "Portable stage": SquareStack,
+  Podium: Lectern,
+  "Water bottles": Milk,
+  "Scribbling pad and pencil": NotebookPen,
+  "Mint candies": Candy,
+  "Valet parking": CarFront,
+};
 
 const occasionIcons: Record<string, LucideIcon> = {
   Birthday: Cake,
@@ -291,12 +302,17 @@ function Index() {
         <section id="facilities" className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
           <SectionHead eyebrow="Facilities" title="Included with the hall" />
           <ul className="mt-10 grid grid-cols-2 gap-x-6 lg:grid-cols-4">
-            {facilities.map((f, i) => (
-              <li key={f} className="border-t border-brass/40 py-6">
-                <span className="font-display text-sm text-brass-deep">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-1 text-base font-medium leading-snug sm:text-lg">{f}</p>
-              </li>
-            ))}
+            {facilities.map((f) => {
+              const FacilityIcon = facilityIcons[f] ?? Sparkles;
+              return (
+                <li key={f} className="border-t border-brass/40 py-6">
+                  <span className="flex size-12 items-center justify-center rounded-full border border-brass/40 text-brass-deep">
+                    <FacilityIcon className="size-6" strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+                  <p className="mt-4 text-base font-medium leading-snug sm:text-lg">{f}</p>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
