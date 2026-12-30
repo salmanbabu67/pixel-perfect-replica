@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Venue content (prices, capacities, contacts, photos) lives in `src/lib/venue.ts`; sections read from it. Why: one place to update facts.
+- Enquiries are sent by opening a WhatsApp link from the browser (`src/lib/enquiry.ts`); no backend. Why: the owner wants no database.
