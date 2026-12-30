@@ -8,18 +8,20 @@ export function Seating() {
 
   return (
     <section id="layouts" className="luxury-layouts bg-ink text-ivory">
-      <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
-        <p className="eyebrow text-brass">Seating layouts</p>
-        <h2 className="mt-3 max-w-xl text-4xl leading-[1.05] sm:text-5xl">
-          One hall, set three ways
-        </h2>
-        <div className="brass-rule mt-6 w-40" />
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 lg:px-8 lg:pb-24 lg:pt-14">
+        <div className="text-center">
+          <p className="eyebrow text-brass">Seating layouts</p>
+          <h2 className="mx-auto mt-3 max-w-3xl text-balance text-4xl leading-[1.05] sm:text-5xl">
+            One hall, set three ways
+          </h2>
+          <div className="brass-rule mx-auto mt-6 w-40" />
+        </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-stretch lg:gap-14">
+        <div className="mt-8 lg:mt-10">
           <div
             role="tablist"
             aria-label="Seating layouts"
-            className="grid grid-cols-3 border-y border-ivory/15 lg:order-2 lg:grid-cols-1 lg:content-center lg:border-y-0"
+            className="grid grid-cols-3 border-y border-ivory/15"
           >
             {layouts.map((l, i) => {
               const selected = i === active;
@@ -33,32 +35,27 @@ export function Seating() {
                   aria-controls="layout-panel"
                   onClick={() => setActive(i)}
                   className={cn(
-                    "group relative px-2 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass lg:border-b lg:border-ivory/15 lg:px-0 lg:py-7",
-                    selected ? "text-ivory" : "text-ivory/50 hover:text-ivory/80",
+                    "group relative min-w-0 px-1 py-4 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:px-4 sm:py-5",
+                    selected ? "text-ivory" : "text-ivory/55 hover:text-ivory/80",
                   )}
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      "absolute inset-x-0 -top-px h-0.5 bg-brass transition-opacity lg:inset-x-auto lg:inset-y-0 lg:-left-5 lg:h-auto lg:w-0.5",
+                      "absolute inset-x-0 -top-px h-0.5 bg-brass transition-opacity",
                       selected ? "opacity-100" : "opacity-0",
                     )}
                   />
-                  <span className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
-                    <span className="font-display text-lg leading-tight sm:text-xl lg:text-3xl">
-                      {l.name}
-                    </span>
-                    <span
-                      className={cn(
-                        "text-xs font-medium tracking-wide lg:text-sm",
-                        selected ? "text-brass" : "",
-                      )}
-                    >
-                      {l.guests} guests
-                    </span>
+                  <span className="block font-hero text-base leading-tight sm:text-2xl lg:text-3xl">
+                    {l.name}
                   </span>
-                  <span className="mt-2 hidden max-w-sm text-sm leading-relaxed text-ivory/60 lg:block">
-                    {l.note}
+                  <span
+                    className={cn(
+                      "mt-1 block text-[0.68rem] font-medium tracking-wide sm:text-sm",
+                      selected ? "text-brass" : "text-ivory/65",
+                    )}
+                  >
+                    {l.guests} guests
                   </span>
                 </button>
               );
@@ -69,7 +66,7 @@ export function Seating() {
             role="tabpanel"
             id="layout-panel"
             aria-labelledby={`layout-tab-${current.id}`}
-            className="layout-photo relative aspect-[8/9] overflow-hidden lg:order-1"
+            className="layout-photo relative mt-4 aspect-[16/9] overflow-hidden sm:aspect-[16/10] lg:mt-8 lg:aspect-[16/8]"
           >
             {layouts.map((l, i) => (
               <img
@@ -87,14 +84,14 @@ export function Seating() {
                 )}
               />
             ))}
-            <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/70 to-transparent px-5 pb-5 pt-24 sm:px-7 sm:pb-7">
-              <p className="flex items-baseline gap-3" aria-live="polite">
-                <span className="font-display text-7xl leading-none text-brass sm:text-8xl">
+            <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/70 to-transparent px-4 pb-4 pt-12 sm:px-7 sm:pb-7 sm:pt-20">
+              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1" aria-live="polite">
+                <span className="font-hero text-4xl leading-none text-brass sm:text-7xl">
                   {current.guests}
                 </span>
                 <span className="eyebrow">guests · {current.name}</span>
               </p>
-              <p className="mt-2 text-sm text-ivory/75 lg:hidden">{current.note}</p>
+              <p className="mt-1 text-xs leading-relaxed text-ivory/75 sm:text-sm lg:hidden">{current.note}</p>
             </div>
           </div>
         </div>

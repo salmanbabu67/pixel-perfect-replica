@@ -78,7 +78,7 @@ export function Packages({ onEnquire }: { onEnquire: (label: string) => void }) 
               </p>
               <h3 className="mt-3 text-3xl">{p.name}</h3>
               <p className="mt-6 flex items-baseline gap-2">
-                <span className="font-display text-5xl leading-none">{formatPrice(p.price)}</span>
+                <span className="font-hero text-5xl leading-none">{formatPrice(p.price)}</span>
                 <span className="text-sm text-muted-foreground">per person + tax</span>
               </p>
               <Button

@@ -260,11 +260,11 @@ function Index() {
         </section>
 
         <section aria-label="Venue at a glance" className="venue-glance border-y border-brass/30 bg-ink text-ivory">
-          <div className="mx-auto grid max-w-6xl grid-cols-3 px-5 py-7 lg:py-9">
+          <div className="mx-auto grid max-w-6xl grid-cols-3 px-5 py-6 lg:py-8">
             {[{ value: "1,100", label: "Sq ft · Pillarless hall" }, { value: "120", label: "Guests · Theatre style" }, { value: "15", label: "Seats · Meeting room" }].map((fact) => (
               <div key={fact.value} className="px-2 text-center sm:px-6">
-                <p className="font-display text-3xl text-brass sm:text-5xl">{fact.value}</p>
-                <p className="mt-2 text-[0.6rem] uppercase leading-relaxed tracking-[0.12em] text-ivory/65 sm:text-xs">{fact.label}</p>
+                <p className="font-hero text-3xl text-brass sm:text-5xl">{fact.value}</p>
+                <p className="mt-2 text-[0.68rem] uppercase leading-relaxed tracking-[0.12em] text-ivory/85 sm:text-sm">{fact.label}</p>
               </div>
             ))}
           </div>
@@ -298,7 +298,7 @@ function Index() {
                   <div key={s.k} className={`py-6 ${i > 0 ? "border-l border-border pl-4 sm:pl-6" : ""}`}>
                     <dt className="eyebrow text-brass-deep">{s.k}</dt>
                     <dd className="mt-2">
-                      <span className="font-display text-3xl sm:text-4xl">{s.v}</span>{" "}
+                      <span className="font-hero text-3xl sm:text-4xl">{s.v}</span>{" "}
                       <span className="text-sm text-muted-foreground">{s.u}</span>
                     </dd>
                   </div>
