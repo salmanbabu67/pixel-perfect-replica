@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Award, Baby, BriefcaseBusiness, Cake, Candy, CarFront, ClipboardPen, Flower2, GraduationCap, Heart, HeartHandshake, Lectern, MapPin, Menu, MessageCircle, Mic2, Phone, Presentation, Projector, Sparkles, Theater, Stethoscope, Users, Wifi, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { EnquiryForm } from "@/components/site/EnquiryForm";
+import { Enquiry, type EnquiryPreset } from "@/components/site/Enquiry";
 import { Gallery } from "@/components/site/Gallery";
 import { Packages } from "@/components/site/Packages";
 import { Seating } from "@/components/site/Seating";
@@ -15,7 +15,7 @@ import {
   NO_PACKAGE,
   PHONE_LANDLINE,
   PHONE_MOBILE,
-  WHATSAPP_URL,
+  whatsappLink,
   celebrations,
   corporate,
   photos,
@@ -25,9 +25,7 @@ const TITLE = "Luxe Line Banquet Hall in Coimbatore | Ginger Coimbatore";
 const DESCRIPTION =
   "Luxe Line is a 1,100 sq ft pillarless banquet hall for up to 120 guests at Ginger Coimbatore, with a 15-seat meeting room. Enquire by WhatsApp or phone.";
 
-const WHATSAPP_HELLO = `${WHATSAPP_URL}?text=${encodeURIComponent(
-  "Hello Luxe Line, I would like to enquire about an event.",
-)}`;
+const WHATSAPP_HELLO = whatsappLink("Hello Luxe Line, I would like to enquire about an event.");
 
 const venueSchema = {
   "@context": "https://schema.org",
@@ -139,7 +137,7 @@ function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
 }
 
 function Index() {
-  const [pkg, setPkg] = useState(NO_PACKAGE);
+  const [preset, setPreset] = useState<EnquiryPreset>({ eventType: "", pkg: NO_PACKAGE, nonce: 0 });
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTarget = useRef<string | null>(null);
 
@@ -150,8 +148,8 @@ function Index() {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  const enquireAbout = (label: string) => {
-    setPkg(label);
+  const enquire = (eventType: string, pkg: string) => {
+    setPreset((current) => ({ eventType, pkg, nonce: current.nonce + 1 }));
     document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -371,7 +369,7 @@ function Index() {
         </section>
 
         <div className="border-t border-border">
-          <Packages onEnquire={enquireAbout} />
+          <Packages onEnquire={(label) => enquire("", label)} />
         </div>
 
         <div className="border-t border-border bg-card">
@@ -394,7 +392,7 @@ function Index() {
               </a>
             </div>
             <div className="enquiry-panel bg-background p-5 text-foreground sm:p-8">
-              <EnquiryForm pkg={pkg} onPkgChange={setPkg} />
+              <Enquiry preset={preset} />
             </div>
           </div>
         </section>

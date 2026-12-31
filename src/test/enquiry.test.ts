@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildWhatsAppUrl, enquirySchema } from "@/lib/enquiry";
-import { extras, packageOptions, packagePrices } from "@/lib/venue";
+import { buildWhatsAppMessage, buildWhatsAppUrl, enquirySchema, validateAll, validateStep } from "@/lib/enquiry";
+import { extras, packageOptions, packagePrices, whatsappLink } from "@/lib/venue";
 
 const valid = {
   name: "Priya",
@@ -29,6 +29,35 @@ describe("package prices", () => {
 });
 
 describe("enquiry form", () => {
+  it("validates one step at a time and checks the date against today", () => {
+    expect(validateStep(1, { ...valid, eventType: "", name: "" }, "2027-01-01")).toEqual({
+      eventType: "Please choose an event type",
+    });
+    expect(validateStep(2, { ...valid, date: "2026-12-31", guests: "" }, "2027-01-01")).toMatchObject({
+      date: "Please choose today or a future date",
+      guests: "Please enter the number of guests",
+    });
+    expect(validateStep(3, { ...valid, name: "", phone: "12345" }, "2027-01-01")).toMatchObject({
+      name: "Please enter your name",
+      phone: "Enter a valid phone number, e.g. 98765 43210",
+    });
+  });
+
+  it("validates all three steps together", () => {
+    expect(validateAll(valid, "2027-01-01")).toEqual({});
+    expect(validateAll({ ...valid, eventType: "", date: "2026-12-31", name: "" }, "2027-01-01")).toMatchObject({
+      eventType: "Please choose an event type",
+      date: "Please choose today or a future date",
+      name: "Please enter your name",
+    });
+  });
+
+  it("encodes a WhatsApp link from the venue number", () => {
+    expect(whatsappLink("Hello Luxe Line")).toBe(
+      "https://wa.me/917397778026?text=Hello%20Luxe%20Line",
+    );
+  });
+
   it("requires name, phone, event type, date and guest count", () => {
     for (const key of ["name", "phone", "eventType", "date", "guests"] as const) {
       expect(enquirySchema.safeParse({ ...valid, [key]: "" }).success).toBe(false);
@@ -38,6 +67,8 @@ describe("enquiry form", () => {
   });
 
   it("opens WhatsApp on 917397778026 with the details pre-filled", () => {
+    const message = buildWhatsAppMessage(valid);
+    expect(message).toContain("Event type: Birthday");
     const url = new URL(buildWhatsAppUrl(valid));
     expect(url.origin + url.pathname).toBe("https://wa.me/917397778026");
     const text = url.searchParams.get("text") ?? "";

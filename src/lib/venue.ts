@@ -5,6 +5,8 @@ import meeting from "@/assets/meeting-room.jpg.asset.json";
 
 export const WHATSAPP_NUMBER = "917397778026";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const whatsappLink = (text: string) =>
+  `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 export const PHONE_MOBILE = { label: "+91 73977 78026", href: "tel:+917397778026" };
 export const PHONE_LANDLINE = { label: "+91 422 353 1533", href: "tel:+914223531533" };
 export const DIRECTIONS_URL = "https://maps.app.goo.gl/Gvn1aVbvckmGrUMw9";
