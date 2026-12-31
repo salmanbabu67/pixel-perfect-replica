@@ -288,6 +288,7 @@
 @media (min-width: 1024px) {
   .luxury-gallery > li:nth-child(even) { margin-top: 3rem; }
   .luxury-site h2 { font-size: 3.5rem; }
+  .luxury-site .packages-heading { font-size: 3rem; }
 }
 @media (hover: hover) {
   .package-luxury:hover {
