@@ -241,6 +241,10 @@
 .luxury-layouts {
   background: linear-gradient(150deg, var(--ink), color-mix(in oklch, var(--ink) 94%, var(--brass)));
 }
+.seating-tabs {
+  /* Opaque section colours keep the photo from showing through the existing tabs. */
+  background: linear-gradient(150deg, var(--ink), color-mix(in oklch, var(--ink) 94%, var(--brass)));
+}
 .layout-photo {
   border: 1px solid color-mix(in oklch, var(--brass) 40%, transparent);
   box-shadow: 16px 16px 0 -1px var(--ink), 16px 16px 0 0 color-mix(in oklch, var(--brass) 30%, transparent);

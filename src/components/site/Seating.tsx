@@ -1,13 +1,29 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IMG_H, IMG_W, layouts } from "@/lib/venue";
 import { cn } from "@/lib/utils";
 
 export function Seating() {
   const [active, setActive] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const current = layouts[active] ?? layouts[0];
 
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const section = sectionRef.current;
+    if (!header || !section) return;
+
+    // Measure the existing header, including changes at responsive breakpoints.
+    const updateOffset = () => {
+      section.style.setProperty("--seating-header-height", `${header.getBoundingClientRect().height}px`);
+    };
+    updateOffset();
+    const observer = new ResizeObserver(updateOffset);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="layouts" className="luxury-layouts bg-ink text-ivory">
+    <section ref={sectionRef} id="layouts" className="luxury-layouts bg-ink text-ivory">
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 lg:px-8 lg:pb-24 lg:pt-14">
         <div className="text-center">
           <p className="eyebrow text-brass">Seating layouts</p>
@@ -21,7 +37,7 @@ export function Seating() {
           <div
             role="tablist"
             aria-label="Seating layouts"
-            className="grid grid-cols-3 border-y border-ivory/15"
+            className="seating-tabs sticky top-[var(--seating-header-height,0px)] z-30 grid grid-cols-3 border-y border-ivory/15"
           >
             {layouts.map((l, i) => {
               const selected = i === active;
@@ -33,6 +49,13 @@ export function Seating() {
                   id={`layout-tab-${l.id}`}
                   aria-selected={selected}
                   aria-controls="layout-panel"
+                  onPointerDown={(event) => {
+                    // Native focus scroll would apply the page's anchor-link offset
+                    // to a tab that is already visible directly below the header.
+                    if (event.button !== 0) return;
+                    event.preventDefault();
+                    event.currentTarget.focus({ preventScroll: true });
+                  }}
                   onClick={() => setActive(i)}
                   className={cn(
                     "group relative min-w-0 px-1 py-4 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:px-4 sm:py-5",

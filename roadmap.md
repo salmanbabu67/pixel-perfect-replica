@@ -1,4 +1,4 @@
 # Current tasks
 
-- [x] Update only the header and hero to the requested typography, copy and screen-specific buttons.
-- [x] Check mobile menu navigation, title clearance and sticky-bar clearance on desktop and phones.
+- [x] Make the existing Seating Layouts tabs sticky below the navigation, bounded by their section, without changing its design or switching animation.
+- [x] Check tab switching, scroll stability, section exit, and navigation clearance on desktop, tablet and mobile.
