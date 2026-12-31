@@ -24,7 +24,7 @@ export function Seating() {
 
   return (
     <section ref={sectionRef} id="layouts" className="luxury-layouts bg-ink text-ivory">
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 lg:px-8 lg:pb-24 lg:pt-14">
+      <div className="mx-auto max-w-7xl px-5 pb-20 pt-16 lg:px-10 lg:pb-28 lg:pt-24">
         <div className="text-center">
           <p className="eyebrow text-brass">Seating layouts</p>
           <h2 className="mx-auto mt-3 max-w-3xl text-balance text-4xl leading-[1.05] sm:text-5xl">
@@ -69,7 +69,7 @@ export function Seating() {
                       selected ? "opacity-100" : "opacity-0",
                     )}
                   />
-                  <span className="block font-hero text-base leading-tight sm:text-2xl lg:text-3xl">
+                  <span className="block font-hero text-lg leading-tight sm:text-2xl lg:text-3xl">
                     {l.name}
                   </span>
                   <span

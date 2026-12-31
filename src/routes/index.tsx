@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Award, Baby, BriefcaseBusiness, Cake, Candy, CarFront, ClipboardPen, Flower2, GraduationCap, Heart, HeartHandshake, Lectern, MapPin, Menu, MessageCircle, Mic2, Phone, Presentation, Projector, Sparkles, Theater, Stethoscope, Users, Wifi, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Candy, CarFront, ClipboardPen, Lectern, MapPin, Menu, MessageCircle, Phone, Projector, Sparkles, Theater, Wifi, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Enquiry, type EnquiryPreset } from "@/components/site/Enquiry";
@@ -68,9 +68,9 @@ export const Route = createFileRoute("/")({
 });
 
 const nav = [
+  { href: "#events", label: "Occasions" },
   { href: "#layouts", label: "Layouts" },
   { href: "#meeting-room", label: "Meeting room" },
-  { href: "#events", label: "Events" },
   { href: "#packages", label: "Packages" },
   { href: "#gallery", label: "Gallery" },
   { href: "#location", label: "Location" },
@@ -87,7 +87,8 @@ const facilities = [
   "Valet parking",
 ];
 
-const cta = "h-12 rounded-none px-6 text-base font-semibold";
+const cta = "h-12 rounded-none px-7 text-base font-semibold";
+const shell = "mx-auto max-w-7xl px-6 lg:px-10";
 
 const facilityIcons: Record<string, LucideIcon> = {
   "Wi-Fi": Wifi,
@@ -99,21 +100,10 @@ const facilityIcons: Record<string, LucideIcon> = {
   "Valet parking": CarFront,
 };
 
-const occasionIcons: Record<string, LucideIcon> = {
-  Birthday: Cake,
-  Marriage: Heart,
-  "Wedding reception": HeartHandshake,
-  "Naming ceremony": Baby,
-  "Baby shower": Baby,
-  "Puberty ceremony": Flower2,
-  "Get-together": Users,
-  Reunion: Users,
-  "Retirement party": Award,
-  "Corporate event": BriefcaseBusiness,
-  "Day conference": Presentation,
-  "Doctors' conference": Stethoscope,
-  "College annual function": GraduationCap,
-};
+const occasionGroups = [
+  { title: "Celebrations", items: celebrations },
+  { title: "Corporate and institutional", items: corporate },
+];
 
 function Wordmark({ className = "" }: { className?: string }) {
   return (
@@ -129,9 +119,11 @@ function Wordmark({ className = "" }: { className?: string }) {
 function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <>
-      <p className="eyebrow text-brass-deep">{eyebrow}</p>
-      <h2 className="mt-3 text-4xl leading-[1.05] sm:text-5xl">{title}</h2>
-      <div className="brass-rule mt-6 w-40" />
+      <p className="eyebrow flex items-center gap-4 text-brass">
+        <span className="h-px w-10 bg-brass" aria-hidden="true" />
+        {eyebrow}
+      </p>
+      <h2 className="mt-5 text-balance text-4xl leading-[1.05] sm:text-5xl">{title}</h2>
     </>
   );
 }
@@ -155,21 +147,20 @@ function Index() {
 
   return (
     <div id="top" className="luxury-site">
-      <header className="site-header sticky top-0 z-40 border-b border-brass/30 bg-ink/95 text-ivory backdrop-blur-md">
+      <header className="site-header sticky top-0 z-40 border-b border-brass/25 bg-ink/90 text-ivory backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 lg:flex lg:justify-between lg:px-10 lg:py-5">
           <Wordmark className="min-w-0" />
-          <nav aria-label="Sections" className="hidden items-center gap-5 text-base font-medium lg:flex">
+          <nav aria-label="Sections" className="hidden items-center gap-7 text-[0.78rem] font-semibold uppercase tracking-[0.16em] lg:flex">
             {nav.map((n) => (
-              <a key={n.href} href={n.href} className="text-ivory transition-colors hover:text-brass">
+              <a key={n.href} href={n.href} className="nav-link text-ivory/85 transition-colors hover:text-ivory">
                 {n.label}
               </a>
             ))}
           </nav>
-          <Button asChild className="hidden h-10 shrink-0 rounded-none px-4 font-semibold lg:inline-flex">
+          <Button asChild className="hidden h-10 shrink-0 rounded-none px-5 font-semibold lg:inline-flex">
             <a href={WHATSAPP_HELLO} target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp">
               <MessageCircle className="size-4" />
-              <span className="sm:hidden">Enquire</span>
-              <span className="hidden sm:inline">Enquire on WhatsApp</span>
+              Enquire on WhatsApp
             </a>
           </Button>
           <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
@@ -198,7 +189,7 @@ function Index() {
               <div className="font-display text-3xl text-brass">Luxe Line</div>
               <nav aria-label="Mobile sections" className="mt-8 flex flex-col gap-5">
                 {[...nav, { href: "#enquire", label: "Enquiry form" }].map((n) => (
-                  <a key={n.href} href={n.href} className="font-display text-3xl leading-tight text-ivory hover:text-brass"
+                  <a key={n.href} href={n.href} className="font-hero text-3xl leading-tight text-ivory hover:text-brass"
                     onClick={(event) => {
                       event.preventDefault();
                       menuTarget.current = n.href;
@@ -213,8 +204,8 @@ function Index() {
 
       <main>
         {/* Hero */}
-        <section aria-label="Welcome to Luxe Line" className="luxury-hero relative isolate overflow-hidden bg-ink text-ivory">
-          <div className="absolute inset-0">
+        <section aria-label="Welcome to Luxe Line" className="hero relative isolate flex flex-col overflow-hidden bg-ink text-ivory">
+          <div className="absolute inset-0 -z-10">
             <img
               src={photos.theatre.src}
               alt={photos.theatre.alt}
@@ -226,14 +217,14 @@ function Index() {
             />
             <div className="hero-shade absolute inset-0" />
           </div>
-          <div className="relative mx-auto flex max-w-7xl flex-col justify-end px-6 pb-12 pt-32 lg:px-16 lg:pb-20 lg:pt-40">
-            <h1 className="hero-heading max-w-3xl text-ivory">
-              <span className="hero-word">Celebrate.</span>{" "}<span className="hero-word">Meet.</span>{" "}<span className="hero-word">Gather.</span>
+          <div className={`${shell} flex w-full flex-1 flex-col justify-end pb-7 pt-10 lg:pb-14 lg:pt-32`}>
+            <h1 className="hero-heading max-w-4xl text-ivory">
+              <span className="hero-word">Celebrate.</span>{" "}<span className="hero-word">Meet.</span>{" "}<span className="hero-word italic text-brass">Gather.</span>
             </h1>
-            <p className="mt-8 max-w-lg text-base leading-relaxed text-ivory lg:mt-10 lg:text-lg">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-ivory lg:mt-7 lg:text-lg">
               A pillarless banquet hall for up to 120 guests in Coimbatore.
             </p>
-            <div className="mt-10 hidden gap-4 lg:mt-12 lg:flex">
+            <div className="mt-9 hidden gap-4 lg:flex">
               <Button asChild className={cta}>
                 <a href={WHATSAPP_HELLO} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="size-5" />
@@ -251,38 +242,79 @@ function Index() {
                 </a>
               </Button>
             </div>
-            <Button asChild variant="outline" className={`${cta} mt-10 w-fit border-ivory bg-transparent text-ivory hover:bg-ivory hover:text-ink lg:hidden`}>
+            <Button asChild variant="outline" className={`${cta} mt-7 w-full border-ivory bg-transparent text-ivory hover:bg-ivory hover:text-ink lg:hidden`}>
               <a href="#packages">View packages</a>
             </Button>
           </div>
+          <div role="group" aria-label="Venue at a glance" className="border-t border-brass/30 bg-ink/60 backdrop-blur-md">
+            <div className={`${shell} hero-facts grid grid-cols-3 py-5 lg:py-7`}>
+              {[{ value: "1,100", label: "Sq ft · Pillarless hall" }, { value: "120", label: "Guests · Theatre style" }, { value: "15", label: "Seats · Meeting room" }].map((fact) => (
+                <div key={fact.value} className="px-2 text-center first:pl-0 last:pr-0 sm:px-6 lg:text-left lg:first:pl-0">
+                  <p className="font-hero text-4xl leading-none text-brass sm:text-6xl">{fact.value}</p>
+                  <p className="mt-2 text-[0.64rem] uppercase leading-relaxed tracking-[0.12em] text-ivory/85 sm:text-xs sm:tracking-[0.18em]">{fact.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <section aria-label="Venue at a glance" className="venue-glance border-y border-brass/30 bg-ink text-ivory">
-          <div className="mx-auto grid max-w-6xl grid-cols-3 px-5 py-6 lg:py-8">
-            {[{ value: "1,100", label: "Sq ft · Pillarless hall" }, { value: "120", label: "Guests · Theatre style" }, { value: "15", label: "Seats · Meeting room" }].map((fact) => (
-              <div key={fact.value} className="px-2 text-center sm:px-6">
-                <p className="font-hero text-3xl text-brass sm:text-5xl">{fact.value}</p>
-                <p className="mt-2 text-[0.68rem] uppercase leading-relaxed tracking-[0.12em] text-ivory/85 sm:text-sm">{fact.label}</p>
-              </div>
-            ))}
+        {/* Occasions */}
+        <section id="events" className="relative isolate overflow-hidden bg-ink text-ivory">
+          <img src={photos.cluster.src} alt="" width={IMG_W} height={IMG_H} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <div className="events-shade absolute inset-0 -z-10" />
+          <div className={`${shell} grid gap-12 py-20 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-32`}>
+            <div className="lg:sticky lg:top-32 lg:self-start">
+              <p className="eyebrow flex items-center gap-4 text-brass">
+                <span className="h-px w-10 bg-brass" aria-hidden="true" />
+                Your occasion
+              </p>
+              <h2 className="mt-5 text-4xl leading-[1.05] sm:text-5xl">
+                For life's celebrations. <em className="text-brass">And your next big idea.</em>
+              </h2>
+              <p className="mt-6 max-w-sm leading-relaxed text-ivory/75">Choose an occasion to start your enquiry.</p>
+            </div>
+            <div className="grid gap-12">
+              {occasionGroups.map((g) => (
+                <div key={g.title}>
+                  <h3 className="eyebrow font-sans text-brass">{g.title}</h3>
+                  <ul className="mt-5 grid border-t border-brass/25 sm:grid-cols-2 sm:gap-x-10">
+                    {g.items.map((it) => (
+                      <li key={it} className="border-b border-brass/25">
+                        <button
+                          type="button"
+                          onClick={() => enquire(it, "")}
+                          aria-label={`Enquire about: ${it}`}
+                          className="occasion-row flex w-full items-center justify-between gap-4 py-4 text-left font-hero text-2xl leading-tight text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass lg:text-[1.75rem]"
+                        >
+                          <span className="min-w-0">{it}</span>
+                          <ArrowUpRight className="size-5 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         <Seating />
 
         {/* Meeting room */}
-        <section id="meeting-room" className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <img
-              src={photos.meeting.src}
-              alt={photos.meeting.alt}
-              width={IMG_W}
-              height={IMG_H}
-              loading="lazy"
-              decoding="async"
-              className="meeting-photo aspect-[8/9] w-full object-cover"
-            />
-            <div>
+        <section id="meeting-room" className="border-y border-border bg-card">
+          <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
+            <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[640px]">
+              <img
+                src={photos.meeting.src}
+                alt={photos.meeting.alt}
+                width={IMG_W}
+                height={IMG_H}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col justify-center px-6 py-16 lg:px-16 lg:py-24">
               <SectionHead eyebrow="Meeting room" title="A boardroom for fifteen" />
               <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
                 For executive interviews, private discussions and team huddles.
@@ -294,64 +326,35 @@ function Index() {
                   { k: "Style", v: "Board", u: "room" },
                 ].map((s, i) => (
                   <div key={s.k} className={`py-6 ${i > 0 ? "border-l border-border pl-4 sm:pl-6" : ""}`}>
-                    <dt className="eyebrow text-brass-deep">{s.k}</dt>
+                    <dt className="eyebrow text-brass">{s.k}</dt>
                     <dd className="mt-2">
-                      <span className="font-hero text-3xl sm:text-4xl">{s.v}</span>{" "}
+                      <span className="font-hero text-4xl sm:text-5xl">{s.v}</span>{" "}
                       <span className="text-sm text-muted-foreground">{s.u}</span>
                     </dd>
                   </div>
                 ))}
               </dl>
-            </div>
-          </div>
-        </section>
-
-        {/* Events */}
-        <section id="events" className="events-section relative isolate overflow-hidden bg-ink text-ivory">
-          <img src={photos.cluster.src} alt="" width={IMG_W} height={IMG_H} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-ink/90" />
-          <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
-            <p className="eyebrow text-brass">Your occasion</p>
-            <h2 className="mt-4 max-w-2xl text-4xl leading-tight sm:text-6xl">For life's celebrations.<br /><em className="text-brass">And your next big idea.</em></h2>
-            <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
-              {[
-                { title: "Celebrations", items: celebrations, icon: Sparkles },
-                { title: "Corporate and institutional", items: corporate, icon: BriefcaseBusiness },
-              ].map((g) => (
-                <div key={g.title} className="border border-brass/30 bg-ink/50 p-5 sm:p-8">
-                    <div className="flex items-center gap-4 border-b border-brass/25 pb-6">
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-brass/40 text-brass">
-                        <g.icon className="size-6" strokeWidth={1.4} aria-hidden="true" />
-                      </span>
-                      <h3 className="min-w-0 text-2xl italic text-brass">{g.title}</h3>
-                    </div>
-                    <ul className="mt-3 grid sm:grid-cols-2 sm:gap-x-6">
-                    {g.items.map((it) => {
-                      const OccasionIcon = occasionIcons[it] ?? Mic2;
-                      return (
-                        <li key={it} className="flex items-center gap-3 border-b border-brass/15 py-4 text-sm leading-relaxed text-ivory/85">
-                          <OccasionIcon className="size-5 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
-                          <span className="min-w-0">{it}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
+              <Button
+                variant="outline"
+                className={`${cta} mt-10 w-full border-brass/60 bg-transparent sm:w-fit`}
+                onClick={() => enquire("Meeting room booking", "")}
+              >
+                Enquire about the meeting room
+              </Button>
             </div>
           </div>
         </section>
 
         {/* Facilities */}
-        <section id="facilities" aria-labelledby="facilities-title" className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
-          <p className="eyebrow flex items-center gap-5 text-brass-deep"><span className="h-px w-12 bg-brass" aria-hidden="true" />Facilities</p>
-          <h2 id="facilities-title" className="mt-7 text-4xl leading-[1.1] sm:text-5xl">Already in the room</h2>
-          <ul className="facilities-list mt-10 grid grid-cols-1 gap-x-14 border-t border-brass/50 sm:mt-14 sm:grid-cols-2">
+        <section id="facilities" aria-labelledby="facilities-title" className={`${shell} py-20 lg:py-32`}>
+          <p className="eyebrow flex items-center gap-4 text-brass"><span className="h-px w-10 bg-brass" aria-hidden="true" />Facilities</p>
+          <h2 id="facilities-title" className="mt-5 text-4xl leading-[1.05] sm:text-5xl">Already in the room</h2>
+          <ul className="facilities-list mt-10 grid grid-cols-1 gap-x-16 border-t border-brass/35 sm:mt-14 sm:grid-cols-2">
             {facilities.map((f) => {
               const FacilityIcon = facilityIcons[f] ?? Sparkles;
               return (
-                <li key={f} className="flex min-w-0 items-start gap-5 border-b border-brass/50 py-6 sm:gap-6 sm:py-7">
-                  <span className="mt-1 flex size-7 shrink-0 items-center justify-center text-brass-deep">
+                <li key={f} className="flex min-w-0 items-center gap-5 border-b border-brass/35 py-5 sm:gap-6 sm:py-6">
+                  <span className="flex size-7 shrink-0 items-center justify-center text-brass">
                     {f === "Water bottles" ? (
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-7" aria-hidden="true">
                         <path d="M10 3h4v4l3 5v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-8l3-5V3Z" />
@@ -361,28 +364,24 @@ function Index() {
                       <FacilityIcon className="size-7" strokeWidth={1.5} aria-hidden="true" />
                     )}
                   </span>
-                  <p className="min-w-0 font-display text-[1.4rem] leading-[1.45] sm:text-[1.65rem] lg:text-[1.85rem]">{f}</p>
+                  <p className="min-w-0 font-hero text-2xl leading-snug sm:text-[1.75rem] lg:text-3xl">{f}</p>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        <div className="border-t border-border">
+        <div className="border-y border-border bg-surface">
           <Packages onEnquire={(label) => enquire("", label)} />
         </div>
 
-        <div className="border-t border-border bg-card">
-          <Gallery />
-        </div>
+        <Gallery />
 
         {/* Enquiry */}
-        <section id="enquire" className="enquiry-section bg-ink text-ivory">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:px-8 lg:py-28">
+        <section id="enquire" className="enquiry-section text-ivory">
+          <div className={`${shell} grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:py-32`}>
             <div>
-              <p className="eyebrow text-brass">Enquire</p>
-              <h2 className="mt-3 text-4xl leading-[1.05] sm:text-5xl">Tell us about your event</h2>
-              <div className="brass-rule mt-6 w-40" />
+              <SectionHead eyebrow="Enquire" title="Tell us about your event" />
               <p className="mt-6 max-w-sm leading-relaxed text-ivory/75">
                 Fill in the details and we will open WhatsApp with your message ready to send.
               </p>
@@ -391,37 +390,45 @@ function Index() {
                 Or call {PHONE_MOBILE.label}
               </a>
             </div>
-            <div className="enquiry-panel bg-background p-5 text-foreground sm:p-8">
+            <div className="enquiry-panel bg-card p-5 text-foreground sm:p-10">
               <Enquiry preset={preset} />
             </div>
           </div>
         </section>
 
         {/* Location */}
-        <section id="location" className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <SectionHead eyebrow="Location" title="At Ginger Coimbatore" />
-            </div>
-            <Button asChild variant="outline" className={`${cta} border-foreground bg-transparent`}>
+        <section id="location" className={`${shell} grid gap-10 py-20 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-32`}>
+          <div>
+            <SectionHead eyebrow="Location" title="At Ginger Coimbatore" />
+            <ul className="mt-8 space-y-2 font-hero text-2xl">
+              <li>
+                <a href={PHONE_MOBILE.href} className="hover:text-brass">{PHONE_MOBILE.label}</a>
+              </li>
+              <li>
+                <a href={PHONE_LANDLINE.href} className="hover:text-brass">{PHONE_LANDLINE.label}</a>
+              </li>
+            </ul>
+            <Button asChild variant="outline" className={`${cta} mt-8 w-full border-brass/60 bg-transparent sm:w-fit`}>
               <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
                 <MapPin className="size-5" />
                 Get directions
               </a>
             </Button>
           </div>
-          <iframe
-            title="Map showing Ginger Coimbatore"
-            src={MAP_EMBED_URL}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="mt-10 h-80 w-full border border-border sm:h-[28rem]"
-          />
+          <div className="overflow-hidden border border-brass/40">
+            <iframe
+              title="Map showing Ginger Coimbatore"
+              src={MAP_EMBED_URL}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="map-dark block h-80 w-full sm:h-[30rem]"
+            />
+          </div>
         </section>
       </main>
 
-      <footer className="bg-ink text-ivory">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+      <footer className="border-t border-brass/30 bg-surface text-ivory">
+        <div className={`${shell} grid gap-8 py-14 sm:grid-cols-2 lg:grid-cols-3`}>
           <Wordmark />
           <div>
             <p className="eyebrow text-brass">Call</p>
@@ -450,7 +457,7 @@ function Index() {
       </footer>
 
       {/* Sticky mobile bar */}
-      <div className="mobile-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-ivory/15 lg:hidden" data-testid="mobile-bar">
+      <div className="mobile-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-brass/30 lg:hidden" data-testid="mobile-bar">
         <a href={PHONE_MOBILE.href} className="flex h-14 items-center justify-center gap-2 bg-ink font-semibold text-ivory">
           <Phone className="size-5" />
           Call

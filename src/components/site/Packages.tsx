@@ -59,7 +59,7 @@ export function Packages({ onEnquire }: { onEnquire: (label: string) => void }) 
               aria-pressed={diet === d}
               onClick={() => setDiet(d)}
               className={cn(
-                "px-5 py-2 font-hero text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "px-6 py-2 font-hero text-lg font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 diet === d ? "bg-foreground text-background" : "text-foreground hover:bg-accent",
               )}
             >

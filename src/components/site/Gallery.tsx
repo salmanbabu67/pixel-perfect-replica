@@ -4,10 +4,10 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { IMG_H, IMG_W, photos } from "@/lib/venue";
 
 const items = [
-  { ...photos.theatre, caption: "Theatre style" },
-  { ...photos.cluster, caption: "Cluster style" },
-  { ...photos.ushape, caption: "U-shape" },
-  { ...photos.meeting, caption: "Meeting room" },
+  { ...photos.theatre, caption: "Theatre style", span: "lg:col-span-2 lg:row-span-2" },
+  { ...photos.cluster, caption: "Cluster style", span: "" },
+  { ...photos.ushape, caption: "U-shape", span: "" },
+  { ...photos.meeting, caption: "Meeting room", span: "lg:col-span-2" },
 ];
 
 export function Gallery() {
@@ -17,19 +17,21 @@ export function Gallery() {
     setOpen((i) => (i === null ? i : (i + d + items.length) % items.length));
 
   return (
-    <section id="gallery" className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-28">
-      <p className="eyebrow text-brass-deep">Gallery</p>
-      <h2 className="mt-3 text-4xl leading-[1.05] sm:text-5xl">See the space</h2>
-      <div className="brass-rule mt-6 w-40" />
+    <section id="gallery" className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-32">
+      <p className="eyebrow flex items-center gap-4 text-brass">
+        <span className="h-px w-10 bg-brass" aria-hidden="true" />
+        Gallery
+      </p>
+      <h2 className="mt-5 text-4xl leading-[1.05] sm:text-5xl">See the space</h2>
 
-      <ul className="luxury-gallery mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+      <ul className="mt-10 grid grid-cols-2 gap-3 lg:mt-14 lg:auto-rows-[300px] lg:grid-cols-4 lg:gap-4">
         {items.map((it, i) => (
-          <li key={it.caption}>
+          <li key={it.caption} className={it.span}>
             <button
               type="button"
               onClick={() => setOpen(i)}
               aria-label={`Open photo: ${it.caption}`}
-              className="group relative block aspect-[4/5] w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="group relative block aspect-[4/5] w-full overflow-hidden lg:aspect-auto lg:h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <img
                 src={it.src}
@@ -40,7 +42,7 @@ export function Gallery() {
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/85 to-transparent px-3 pb-3 pt-10 text-left text-sm font-medium text-ivory">
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/85 to-transparent px-4 pb-4 pt-12 text-left font-hero text-xl text-ivory lg:text-2xl">
                 {it.caption}
               </span>
             </button>
