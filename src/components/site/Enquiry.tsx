@@ -6,7 +6,9 @@ import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -19,12 +21,13 @@ import {
   type EnquiryField,
   type EnquiryStep,
 } from "@/lib/enquiry";
-import { eventTypes, formatPrice, NO_PACKAGE, packageOptions } from "@/lib/venue";
+import { celebrations, corporate, formatPrice, NO_PACKAGE, packageOptions } from "@/lib/venue";
 import { cn } from "@/lib/utils";
 
 export type EnquiryPreset = { eventType: string; pkg: string; nonce: number };
 
-const fieldClass = "h-12 rounded-none border-input bg-card text-base";
+const fieldClass = "h-14 min-w-0 rounded-none border-0 border-b border-input bg-transparent px-0 font-hero text-xl shadow-none md:text-xl sm:text-2xl md:sm:text-2xl focus-visible:ring-0 focus-visible:border-brass-deep focus:ring-0 focus:border-brass-deep";
+const labelClass = "eyebrow text-brass-deep";
 const fieldOrder: EnquiryField[] = ["eventType", "package", "date", "guests", "name", "phone"];
 const stepTitles = ["Your event", "Date and guests", "Your details"] as const;
 const emptyValues: Enquiry = {
@@ -118,47 +121,59 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
     errors[key] ? { "aria-invalid": true, "aria-describedby": `enq-${key}-error` } : {};
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-6" aria-label="Enquiry">
+    <form onSubmit={onSubmit} noValidate className="grid gap-8 sm:gap-10" aria-label="Enquiry">
       <div>
-        <div className="flex gap-2" aria-label={`Step ${step} of 3`}>
-          {[1, 2, 3].map((number) => (
-            <span
-              key={number}
-              aria-hidden="true"
-              className={cn("h-1 flex-1", number <= step ? "bg-foreground" : "bg-border")}
-            />
+        <ol className="grid grid-cols-3 gap-3 border-t border-border pt-6" aria-label={`Step ${step} of 3`}>
+          {["Event", "Date", "Contact"].map((title, index) => (
+            <li
+              key={title}
+              aria-current={index + 1 === step ? "step" : undefined}
+              className={cn(
+                "border-t pt-4 text-[0.65rem] font-medium uppercase tracking-[0.16em] sm:text-xs",
+                index + 1 <= step ? "border-brass-deep text-foreground" : "border-border text-muted-foreground",
+              )}
+            >
+              {`0${index + 1}`} <span aria-hidden="true">·</span> {title}
+            </li>
           ))}
-        </div>
-        <p className="eyebrow mt-4 text-brass-deep">Step {step} of 3</p>
-        <h3 className="mt-2 font-hero text-3xl">{stepTitles[step - 1] ?? "Your event"}</h3>
+        </ol>
+        <h3 className="sr-only">{stepTitles[step - 1] ?? "Your event"}</h3>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-7 sm:gap-9">
         {step === 1 && (
           <>
             <div className="grid min-w-0 gap-2">
-              <Label htmlFor="enq-eventType">Event type</Label>
+              <Label htmlFor="enq-eventType" className={labelClass}>Your event</Label>
               <Select value={values.eventType} onValueChange={(value) => set("eventType", value)}>
-                <SelectTrigger id="enq-eventType" className={fieldClass} {...aria("eventType")}>
+                <SelectTrigger id="enq-eventType" aria-label="Event type" className={fieldClass} {...aria("eventType")}>
                   <SelectValue placeholder="Choose an event" />
                 </SelectTrigger>
-                <SelectContent>
-                  {eventTypes.map((type) => (
-                    <SelectItem key={type} value={type}>
-                      {type}
-                    </SelectItem>
-                  ))}
+                <SelectContent className="rounded-none border-brass/60">
+                  <SelectGroup>
+                    <SelectLabel className="eyebrow px-3 py-3 text-brass-deep">Celebrations</SelectLabel>
+                    {celebrations.map((type) => (
+                      <SelectItem key={type} value={type} className="rounded-none px-3 py-2.5 text-base">{type}</SelectItem>
+                    ))}
+                  </SelectGroup>
+                  <SelectGroup>
+                    <SelectLabel className="eyebrow px-3 py-3 text-brass-deep">Corporate</SelectLabel>
+                    {[...corporate, "Meeting room booking"].map((type) => (
+                      <SelectItem key={type} value={type} className="rounded-none px-3 py-2.5 text-base">{type}</SelectItem>
+                    ))}
+                  </SelectGroup>
+                  <SelectItem value="Other" className="rounded-none px-3 py-2.5 text-base">Other</SelectItem>
                 </SelectContent>
               </Select>
               {error("eventType")}
             </div>
             <div className="grid min-w-0 gap-2">
-              <Label htmlFor="enq-package">Package</Label>
+              <Label htmlFor="enq-package" className={labelClass}>Dining package</Label>
               <Select value={values.package} onValueChange={(value) => set("package", value)}>
-                <SelectTrigger id="enq-package" className={`${fieldClass} w-full min-w-0 [&>span]:truncate`}>
+                <SelectTrigger id="enq-package" aria-label="Package" className={`${fieldClass} w-full min-w-0 [&>span]:truncate`}>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-none border-brass/60">
                   {packageOptions.map((option) => (
                     <SelectItem key={option.label} value={option.label}>
                       {option.label}
@@ -167,6 +182,7 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
                   ))}
                 </SelectContent>
               </Select>
+              <p className="text-sm text-muted-foreground">Optional — you can decide later.</p>
               {error("package")}
             </div>
           </>
@@ -175,7 +191,7 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
         {step === 2 && (
           <>
             <div className="grid min-w-0 gap-2">
-              <Label htmlFor="enq-date">Date</Label>
+              <Label htmlFor="enq-date" className={labelClass}>Date</Label>
               <Input
                 id="enq-date"
                 type="date"
@@ -188,7 +204,7 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
               {error("date")}
             </div>
             <div className="grid min-w-0 gap-2">
-              <Label htmlFor="enq-guests">Guest count</Label>
+              <Label htmlFor="enq-guests" className={labelClass}>Guest count</Label>
               <Input
                 id="enq-guests"
                 inputMode="numeric"
@@ -206,7 +222,7 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
         {step === 3 && (
           <>
             <div className="grid min-w-0 gap-2">
-              <Label htmlFor="enq-name">Name</Label>
+              <Label htmlFor="enq-name" className={labelClass}>Name</Label>
               <Input
                 id="enq-name"
                 autoComplete="name"
@@ -219,7 +235,7 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
               {error("name")}
             </div>
             <div className="grid min-w-0 gap-2">
-              <Label htmlFor="enq-phone">Phone</Label>
+              <Label htmlFor="enq-phone" className={labelClass}>Phone</Label>
               <Input
                 id="enq-phone"
                 type="tel"
