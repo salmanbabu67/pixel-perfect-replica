@@ -21,7 +21,7 @@ import {
   type EnquiryField,
   type EnquiryStep,
 } from "@/lib/enquiry";
-import { celebrations, corporate, formatPrice, NO_PACKAGE, packageOptions } from "@/lib/venue";
+import { categoryLabel, celebrations, corporate, dietLabel, extras, formatPrice, NO_PACKAGE, packageLabel, packagePrices } from "@/lib/venue";
 import { cn } from "@/lib/utils";
 
 export type EnquiryPreset = { eventType: string; pkg: string; nonce: number };
@@ -30,6 +30,15 @@ const fieldClass = "h-14 min-w-0 rounded-none border-0 border-b border-input bg-
 const labelClass = "eyebrow text-brass-deep";
 const fieldOrder: EnquiryField[] = ["eventType", "package", "date", "guests", "name", "phone"];
 const stepTitles = ["Your event", "Date and guests", "Your details"] as const;
+const diningGroups = (["social", "corporate"] as const).flatMap((category) =>
+  (["veg", "nonveg"] as const).map((diet) => ({
+    label: `${categoryLabel[category]} · ${dietLabel[diet]}`,
+    options: packagePrices[category][diet].map((pkg) => ({
+      label: packageLabel(category, diet, pkg.name),
+      price: pkg.price,
+    })),
+  })),
+);
 const emptyValues: Enquiry = {
   name: "",
   phone: "",
@@ -174,12 +183,25 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="rounded-none border-brass/60">
-                  {packageOptions.map((option) => (
-                    <SelectItem key={option.label} value={option.label}>
-                      {option.label}
-                      {option.price ? ` · ${formatPrice(option.price)}` : ""}
-                    </SelectItem>
+                  <SelectItem value={NO_PACKAGE}>{NO_PACKAGE}</SelectItem>
+                  {diningGroups.map((group) => (
+                    <SelectGroup key={group.label}>
+                      <SelectLabel className="eyebrow px-3 py-3 text-brass-deep">{group.label}</SelectLabel>
+                      {group.options.map((option) => (
+                        <SelectItem key={option.label} value={option.label}>
+                          {option.label} · {formatPrice(option.price)}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
                   ))}
+                  <SelectGroup>
+                    <SelectLabel className="eyebrow px-3 py-3 text-brass-deep">Also served</SelectLabel>
+                    {extras.map((option) => (
+                      <SelectItem key={option.name} value={option.name}>
+                        {option.name} · {formatPrice(option.price)}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
                 </SelectContent>
               </Select>
               <p className="text-sm text-muted-foreground">Optional — you can decide later.</p>
@@ -254,6 +276,16 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <Button
+          type="submit"
+          className={cn(
+            "h-12 w-full rounded-none text-base font-semibold sm:order-last sm:w-auto sm:px-10",
+            step === 1 && "sm:ml-auto",
+          )}
+        >
+          {step === 3 && <MessageCircle className="size-5" />}
+          {step === 3 ? "Send enquiry on WhatsApp" : "Continue"}
+        </Button>
         {step > 1 && (
           <Button
             type="button"
@@ -268,16 +300,6 @@ export function Enquiry({ preset }: { preset: EnquiryPreset }) {
             Back
           </Button>
         )}
-        <Button
-          type="submit"
-          className={cn(
-            "h-12 w-full rounded-none text-base font-semibold sm:w-auto sm:px-10",
-            step === 1 && "sm:ml-auto",
-          )}
-        >
-          {step === 3 && <MessageCircle className="size-5" />}
-          {step === 3 ? "Send enquiry on WhatsApp" : "Continue"}
-        </Button>
       </div>
 
       {sentUrl && (
