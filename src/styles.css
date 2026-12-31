@@ -166,11 +166,11 @@
   min-height: min(850px, calc(100svh - 78px));
 }
 .hero-photo {
-  object-position: center 42%;
+  object-position: center 50%;
   animation: hero-zoom-out 6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes hero-zoom-out {
-  from { transform: scale(1.08); }
+  from { transform: scale(1.03); }
   to { transform: scale(1); }
 }
 .hero-shade {
@@ -301,7 +301,7 @@
   }
 }
 @media (max-width: 639px) {
-  .hero-photo { object-position: 62% top; }
+  .hero-photo { object-position: 58% top; }
   .layout-photo { box-shadow: 7px 7px 0 -1px var(--ink), 7px 7px 0 0 var(--brass-deep); }
 }
 @media (prefers-reduced-motion: reduce) {
